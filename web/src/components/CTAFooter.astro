@@ -1,0 +1,79 @@
+---
+import BandEdges from './BandEdges.astro';
+import { links } from '../i18n/ui';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section
+  id="get-started"
+  data-section="cta"
+  aria-labelledby="cta-heading"
+  class="relative scroll-mt-19 border-t border-line-soft bg-well px-6 py-band-lg text-center"
+>
+  <!--
+    --color-well, not --color-surface: this used to match FeatureGrid above
+    it, and a hard rule alone between two identical colours barely read as a
+    cut at all — the border was there but the eye had nothing either side of
+    it to actually notice. Recessed --color-well is the same treatment the
+    hero demo band uses one section into the page, for the same reason: a
+    genuine colour change plus the hard rule reads as a deliberate break, not
+    just a hairline floating in a single-colour field.
+
+    Bottom edge keeps its BandEdges fade: Footer below sits on the plain page
+    background, an actual colour change this band still needs to blend into.
+  -->
+  <BandEdges edges="bottom" />
+
+  <div class="relative">
+    <h2
+      id="cta-heading"
+      class="mx-auto max-w-headline text-h2 leading-cta tracking-heading"
+    >
+      {t('cta.title')}
+    </h2>
+
+    <a
+      href={links.chrome}
+      data-store-cta
+      data-edge-href={links.edge}
+      data-edge-label={t('cta.button.edge')}
+      data-firefox-href={links.firefox}
+      data-firefox-label={t('cta.button.firefox')}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-12 inline-block rounded-cta bg-ink px-8 py-4 text-ui font-medium text-bg transition-opacity duration-200 hover:opacity-87"
+    >
+      {t('cta.button')}
+    </a>
+
+    <p class="mt-5 font-mono text-label text-ink-faint">
+      {t('cta.alsoFor')}{' '}
+      <a
+        href={links.edge}
+        data-store-alt
+        data-edge-href={links.chrome}
+        data-edge-label="Chrome"
+        data-firefox-href={links.chrome}
+        data-firefox-label="Chrome"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline decoration-line-strong underline-offset-2 transition-colors duration-200 hover:text-ink hover:decoration-ink"
+      >Edge</a>
+      {' '}{t('cta.and')}{' '}
+      <a
+        href={links.firefox}
+        data-store-alt
+        data-edge-href={links.firefox}
+        data-edge-label="Firefox"
+        data-firefox-href={links.edge}
+        data-firefox-label="Edge"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline decoration-line-strong underline-offset-2 transition-colors duration-200 hover:text-ink hover:decoration-ink"
+      >Firefox</a>
+    </p>
+  </div>
+</section>

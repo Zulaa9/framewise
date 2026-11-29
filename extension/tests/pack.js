@@ -13,8 +13,12 @@ const INCLUDE = [
   "LICENSE", "icons", "_locales"
 ];
 
+// La licencia vive en la raíz del repositorio (común a extensión y web), pero va en la raíz del ZIP.
+const SOURCES = { LICENSE: path.resolve(ROOT, "..", "LICENSE") };
+const source = (rel) => SOURCES[rel] || path.join(ROOT, rel);
+
 function listFiles(rel) {
-  const abs = path.join(ROOT, rel);
+  const abs = source(rel);
   if (fs.statSync(abs).isDirectory()) {
     return fs.readdirSync(abs).sort().flatMap((name) => listFiles(path.posix.join(rel, name)));
   }
@@ -86,6 +90,6 @@ const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.json"), "u
 const files = INCLUDE.flatMap(listFiles);
 const out = path.join(ROOT, "dist", `framewise-${manifest.version}.zip`);
 fs.mkdirSync(path.dirname(out), { recursive: true });
-fs.writeFileSync(out, zip(files.map((name) => ({ name, data: fs.readFileSync(path.join(ROOT, name)) }))));
+fs.writeFileSync(out, zip(files.map((name) => ({ name, data: fs.readFileSync(source(name)) }))));
 console.log(`${path.relative(ROOT, out)}: ${files.length} archivos`);
 files.forEach((f) => console.log("  " + f));
