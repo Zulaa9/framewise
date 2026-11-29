@@ -235,4 +235,4 @@ Bug reports, feature requests and pull requests are welcome — open an issue to
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](../LICENSE).
